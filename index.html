@@ -65,17 +65,40 @@
 
       <div class="hero-demo reveal reveal-delay">
         <div class="hero-stage">
-          <div class="phone" role="img" aria-label="A phone lock screen showing a visualization of a woman opening her own café">
-            <img class="phone-wallpaper" src="images/site/chloe-day1.webp" alt="" width="900" height="1200" fetchpriority="high">
-            <div class="phone-shade" aria-hidden="true"></div>
-            <div class="phone-clock" aria-hidden="true">
-              <span class="phone-date">Friday, March 6</span>
-              <span class="phone-time">7:30</span>
+          <div class="device">
+            <span class="device-btn device-btn-power" aria-hidden="true"></span>
+            <span class="device-btn device-btn-vol" aria-hidden="true"></span>
+            <div class="phone" role="img" aria-label="An Android lock screen showing a new visualization each day of a woman running her own café">
+              <img class="phone-wallpaper is-active" src="images/site/chloe-day1.webp" alt="" width="900" height="1200" fetchpriority="high">
+              <img class="phone-wallpaper" src="images/site/chloe-day2.webp" alt="" width="900" height="1200">
+              <img class="phone-wallpaper" src="images/site/chloe-day7.webp" alt="" width="900" height="1200">
+              <div class="phone-shade" aria-hidden="true"></div>
+              <div class="phone-status" aria-hidden="true">
+                <span>Visualizer</span>
+                <span class="phone-status-icons">
+                  <svg viewBox="0 0 16 12" width="14" height="11"><path fill="currentColor" d="M8 11.5 0 3.2a11.3 11.3 0 0 1 16 0Z"/></svg>
+                  <svg viewBox="0 0 16 12" width="13" height="11"><path fill="currentColor" d="M15 1v10H1z"/></svg>
+                  <svg viewBox="0 0 24 12" width="22" height="11"><rect x=".5" y=".5" width="20" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.5" fill="currentColor"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <div class="phone-clock" aria-hidden="true">
+                <svg class="phone-lock-icon" viewBox="0 0 16 20" width="12" height="15"><path fill="currentColor" d="M8 1a5 5 0 0 0-5 5v3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 0 1 6 0v3Z"/></svg>
+                <span class="phone-time">7:30</span>
+                <span class="phone-date" data-hero-date>Friday, March 6</span>
+              </div>
+              <div class="phone-caption" aria-hidden="true">
+                <strong data-hero-day>Day 1</strong>
+                <span>Open my own café.</span>
+              </div>
+              <div class="phone-shortcuts" aria-hidden="true">
+                <span class="phone-shortcut"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 2h10v4l-2 3v13H9V9L7 6Zm5 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg></span>
+                <span class="phone-shortcut"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></span>
+              </div>
+              <span class="phone-gesture" aria-hidden="true"></span>
             </div>
-            <div class="phone-caption" aria-hidden="true">
-              <strong>Day 1</strong>
-              <span>Open my own café.</span>
-            </div>
+          </div>
+          <div class="phone-dots" aria-hidden="true">
+            <span class="is-active"></span><span></span><span></span>
           </div>
           <figure class="hero-selfie">
             <img src="images/site/chloe-portrait.webp" alt="" width="600" height="800">
