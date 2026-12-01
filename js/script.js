@@ -49,3 +49,44 @@ const revealObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+// Hero phone: show a new day's visualization every few seconds, like the app.
+(function heroDays() {
+  const phone = document.querySelector('.phone');
+  if (!phone) return;
+  const walls = phone.querySelectorAll('.phone-wallpaper');
+  const dots = document.querySelectorAll('.phone-dots span');
+  const dayEl = phone.querySelector('[data-hero-day]');
+  const dateEl = phone.querySelector('[data-hero-date]');
+  const caption = phone.querySelector('.phone-caption');
+  const clock = phone.querySelector('.phone-clock');
+  const days = [
+    { day: 'Day 1', date: 'Friday, March 6' },
+    { day: 'Day 2', date: 'Saturday, March 7' },
+    { day: 'Day 7', date: 'Thursday, March 12' },
+  ];
+  if (walls.length !== days.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let index = 0;
+  function show(next) {
+    walls[index].classList.remove('is-active');
+    if (dots[index]) dots[index].classList.remove('is-active');
+    caption.classList.add('is-changing');
+    clock.classList.add('is-changing');
+    index = next;
+    walls[index].classList.add('is-active');
+    if (dots[index]) dots[index].classList.add('is-active');
+    setTimeout(() => {
+      dayEl.textContent = days[index].day;
+      dateEl.textContent = days[index].date;
+      caption.classList.remove('is-changing');
+      clock.classList.remove('is-changing');
+    }, 400);
+  }
+
+  setInterval(() => {
+    if (document.hidden) return;
+    show((index + 1) % days.length);
+  }, 4500);
+})();
