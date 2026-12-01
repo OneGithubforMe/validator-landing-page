@@ -65,7 +65,7 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
     { day: 'Day 2', date: 'Saturday, March 7' },
     { day: 'Day 7', date: 'Thursday, March 12' },
   ];
-  if (walls.length !== days.length) return;
+  if (walls.length !== days.length || !dayEl || !dateEl || !caption || !clock) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let index = 0;

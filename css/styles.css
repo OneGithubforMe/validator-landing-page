@@ -384,17 +384,12 @@ body {
   object-position: 54% 50%;
   opacity: 0;
   transform: scale(1.02);
-  transition: opacity 1.2s ease;
+  transition: opacity 1.2s ease, transform 9s ease-out;
 }
 
 .phone-wallpaper.is-active {
   opacity: 1;
-  animation: slow-zoom 9s ease-out both;
-}
-
-@keyframes slow-zoom {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.1); }
+  transform: scale(1.1);
 }
 
 .phone-caption strong,
@@ -441,7 +436,6 @@ body {
 }
 
 .phone-clock {
-  text-shadow: 0 1px 10px rgba(0,0,0,.35);
   position: absolute;
   top: 44px;
   z-index: 4;
@@ -451,7 +445,7 @@ body {
   flex-direction: column;
   align-items: center;
   color: #fff;
-  text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  text-shadow: 0 1px 10px rgba(0,0,0,.35);
 }
 
 .phone-date { font-size: .8rem; font-weight: 500; opacity: .95; margin-top: 4px; }
@@ -465,8 +459,8 @@ body {
 
 .phone-caption {
   position: absolute;
-  left: 70px;
-  right: 70px;
+  left: 23%;
+  right: 23%;
   bottom: 24px;
   z-index: 4;
   text-align: center;
@@ -557,6 +551,13 @@ body {
 
 .dream-card:hover img { transform: scale(1.04); }
 
+.days-grid > .day-card,
+.dreams-grid > .dream-card,
+.pricing-grid > .price-card,
+.formula > .formula-card {
+  transition: opacity .6s ease, transform .35s ease, box-shadow .35s ease;
+}
+
 .days-grid > .day-card:hover,
 .dreams-grid > .dream-card:hover,
 .pricing-grid > .price-card:hover,
@@ -569,15 +570,15 @@ body {
 .day-card:hover .day-img { transform: scale(1.04); }
 
 /* Stagger cards in a row as they reveal */
-.days-grid > .reveal:nth-child(2),
-.dreams-grid > .reveal:nth-child(2),
-.pricing-grid > .reveal:nth-child(2),
-.why-grid > .reveal:nth-child(2) { transition-delay: .12s; }
+.days-grid > .reveal:not(.revealed):nth-child(2),
+.dreams-grid > .reveal:not(.revealed):nth-child(2),
+.pricing-grid > .reveal:not(.revealed):nth-child(2),
+.why-grid > .reveal:not(.revealed):nth-child(2) { transition-delay: .12s; }
 
-.days-grid > .reveal:nth-child(3),
-.dreams-grid > .reveal:nth-child(3),
-.pricing-grid > .reveal:nth-child(3),
-.why-grid > .reveal:nth-child(3) { transition-delay: .24s; }
+.days-grid > .reveal:not(.revealed):nth-child(3),
+.dreams-grid > .reveal:not(.revealed):nth-child(3),
+.pricing-grid > .reveal:not(.revealed):nth-child(3),
+.why-grid > .reveal:not(.revealed):nth-child(3) { transition-delay: .24s; }
 
 .dream-card figcaption {
   position: absolute;
@@ -1172,6 +1173,17 @@ body {
   .hero-selfie,
   .hero-stage::before {
     animation: none;
+    transition: none;
+  }
+  .phone-wallpaper.is-active { transform: scale(1.02); }
+  .days-grid > .day-card:hover,
+  .dreams-grid > .dream-card:hover,
+  .pricing-grid > .price-card:hover,
+  .formula > .formula-card:hover,
+  .why-card:hover,
+  .dream-card:hover img,
+  .day-card:hover .day-img {
+    transform: none;
   }
   .reveal,
   .reveal-delay {
