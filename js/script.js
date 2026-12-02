@@ -58,12 +58,13 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
   const dots = document.querySelectorAll('.phone-dots span');
   const dayEl = phone.querySelector('[data-hero-day]');
   const dateEl = phone.querySelector('[data-hero-date]');
+  const sceneEl = phone.querySelector('[data-hero-scene]');
   const caption = phone.querySelector('.phone-caption');
   const clock = phone.querySelector('.phone-clock');
   const days = [
-    { day: 'Day 1', date: 'Friday, March 6' },
-    { day: 'Day 2', date: 'Saturday, March 7' },
-    { day: 'Day 7', date: 'Thursday, March 12' },
+    { day: 'Day 1', date: 'Friday, March 6', scene: 'Opening day' },
+    { day: 'Day 2', date: 'Saturday, March 7', scene: 'Behind the counter' },
+    { day: 'Day 7', date: 'Thursday, March 12', scene: 'A full café' },
   ];
   if (walls.length !== days.length || !dayEl || !dateEl || !caption || !clock) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -80,6 +81,7 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
     setTimeout(() => {
       dayEl.textContent = days[index].day;
       dateEl.textContent = days[index].date;
+      if (sceneEl) sceneEl.textContent = days[index].scene;
       caption.classList.remove('is-changing');
       clock.classList.remove('is-changing');
     }, 400);
