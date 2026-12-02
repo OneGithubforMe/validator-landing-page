@@ -148,7 +148,7 @@ body {
 }
 
 /* ── Hero ── */
-.hero { padding: 48px 0 56px; }
+.hero { padding: 48px 0 56px; overflow-x: clip; }
 
 .hero-grid {
   display: grid;
@@ -646,6 +646,8 @@ body {
   object-fit: cover;
   border-radius: 7px;
 }
+
+.dream-before-right { left: auto; right: 12px; transform: rotate(3deg); }
 
 .dream-card .dream-before img { transform: none; }
 
@@ -1320,6 +1322,17 @@ body {
   .phone-shortcut svg { width: 14px; height: 14px; }
   .phone-caption { padding: 6px 6px; }
   .phone-caption span { font-size: .68rem; }
+}
+
+@media (max-width: 480px) {
+  /* Stack the "before" above the phone so the hero fits small screens. */
+  .hero-flow { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
+  .hero-flow::before { inset: 30% 0 4% 0; }
+  .hero-before { flex-direction: row; width: auto; max-width: 100%; gap: 12px; }
+  .hero-selfie { width: 84px; flex: none; }
+  .hero-dream { width: 132px; font-size: .78rem; }
+  .hero-arrow { transform: rotate(90deg); }
+  .device { width: min(260px, 72vw); }
 }
 
 @media (max-width: 420px) {
