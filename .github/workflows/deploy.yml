@@ -31,6 +31,15 @@ jobs:
           # enable manually: Settings → Pages → Source → GitHub Actions
           enablement: true
 
+      - name: Stamp asset versions
+        # Give every CSS/JS link a new ?v= on each deploy so phones never mix
+        # a new page with an old cached stylesheet or script.
+        run: |
+          v="${GITHUB_SHA::8}"
+          find . -name '*.html' -not -path './.git/*' -print0 \
+            | xargs -0 sed -i -E "s/(\.(css|js))\?v=[A-Za-z0-9]+/\1?v=${v}/g"
+          grep -rhoE '\.(css|js)\?v=[A-Za-z0-9]+' --include='*.html' . | sort | uniq -c
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
