@@ -31,6 +31,7 @@ Plain HTML + one CSS file + vanilla JS. Google Fonts (Inter). GitHub Actions →
 ## Pitfalls
 - Every file in the repo is published. Don't add drafts, notes, or private files.
 - Pages are hand-written HTML with shared header/footer markup duplicated per page — a nav/footer change must be applied to every page.
+- Link CSS/JS with a `?v=` query (e.g. `css/styles.css?v=dev`). The deploy workflow rewrites every `.css?v=`/`.js?v=` to the commit hash so phones never load a stale cached file; a link without `?v=` is not refreshed.
 
 ## Done means
 Change made, previewed locally if layout/JS changed (otherwise state it wasn't), list of files touched, and any app-side legal copy still needing sync.

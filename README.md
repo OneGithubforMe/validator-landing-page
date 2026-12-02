@@ -38,6 +38,7 @@ python3 -m http.server 8080
 
 1. Repo **Settings → Pages → Source → GitHub Actions** (one-time)
 2. Push `main`. The workflow deploys automatically.
+   It also stamps every `.css?v=` / `.js?v=` link with the commit hash, so visitors always get the fresh stylesheet and script. Keep the `?v=` on new links.
 3. Custom domain: `CNAME` is `redastic.com`
 
 ## Architecture
