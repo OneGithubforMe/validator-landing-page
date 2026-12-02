@@ -61,12 +61,36 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
   const sceneEl = phone.querySelector('[data-hero-scene]');
   const caption = phone.querySelector('.phone-caption');
   const clock = phone.querySelector('.phone-clock');
+  const timeEl = phone.querySelector('.phone-time');
   const days = [
-    { day: 'Day 1', date: 'Friday, March 6', scene: 'Opening day' },
-    { day: 'Day 2', date: 'Saturday, March 7', scene: 'Behind the counter' },
-    { day: 'Day 7', date: 'Thursday, March 12', scene: 'A full café' },
+    { day: 'Day 1', offset: 0, date: 'Friday, March 6', scene: 'Opening day' },
+    { day: 'Day 2', offset: 1, date: 'Saturday, March 7', scene: 'Behind the counter' },
+    { day: 'Day 7', offset: 6, date: 'Thursday, March 12', scene: 'A full café' },
   ];
   if (walls.length !== days.length || !dayEl || !dateEl || !caption || !clock) return;
+
+  // Show the visitor's own time and dates (Day 1 = today). If formatting
+  // fails, the fixed dates above and the 7:30 in the HTML stay.
+  function localDate(offset) {
+    const d = new Date();
+    d.setDate(d.getDate() + offset);
+    return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  function updateTime() {
+    if (!timeEl) return;
+    try {
+      const parts = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).formatToParts(new Date());
+      const text = parts.filter((p) => p.type !== 'dayPeriod').map((p) => p.value).join('').trim();
+      if (text) timeEl.textContent = text;
+    } catch (e) { /* keep the fixed time */ }
+  }
+  try {
+    days.forEach((d) => { d.date = localDate(d.offset) || d.date; });
+    dateEl.textContent = days[0].date;
+  } catch (e) { /* keep the fixed dates */ }
+  updateTime();
+  setInterval(updateTime, 30000);
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let index = 0;
