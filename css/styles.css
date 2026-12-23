@@ -567,13 +567,6 @@ body {
 .phone-caption span { display: block; font-size: .78rem; font-weight: 600; line-height: 1.3; }
 
 
-.ai-label {
-  font-size: .75rem;
-  color: var(--text-light);
-}
-
-.ai-label-center { text-align: center; margin-top: 20px; }
-
 /* ── Dreams ── */
 .dreams-grid {
   display: grid;
