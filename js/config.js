@@ -10,7 +10,8 @@ const SITE_CONFIG = {
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.visualizer.app',
   applicationId: 'com.visualizer.app',
 
-  copyrightYear: 2026,
+  // Footer year: the visitor's current year, so it never goes stale in January.
+  copyrightYear: new Date().getFullYear(),
 
   // Public contact for privacy questions and email account-deletion requests.
   privacyEmail: 'redastics@gmail.com',
